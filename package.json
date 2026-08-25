@@ -1,0 +1,19 @@
+{
+  "name": "imperfectpaws-fulfillment",
+  "version": "1.0.0",
+  "description": "Stripe -> Printful automated order fulfillment for imperfectpaws.com",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "stripe": "^16.8.0",
+    "node-fetch": "^2.7.0",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
