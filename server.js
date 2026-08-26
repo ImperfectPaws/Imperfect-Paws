@@ -72,14 +72,14 @@ async function fulfillOrder(session) {
   });
 
   const items = fullSession.line_items.data.map((li) => {
-    const printfulVariantId = li.price.product.metadata.printful_variant_id;
-    if (!printfulVariantId) {
+    const syncVariantId = li.price.product.metadata.printful_sync_variant_id;
+    if (!syncVariantId) {
       throw new Error(
-        `Stripe product ${li.price.product.id} is missing metadata.printful_variant_id`
+        `Stripe product ${li.price.product.id} is missing metadata.printful_sync_variant_id`
       );
     }
     return {
-      variant_id: Number(printfulVariantId),
+      sync_variant_id: Number(syncVariantId),
       quantity: li.quantity,
     };
   });
