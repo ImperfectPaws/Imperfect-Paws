@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const crypto = require('crypto');
 const express = require('express');
 const Stripe = require('stripe');
 const fetch = require('node-fetch');
@@ -100,7 +101,7 @@ async function fulfillOrder(session) {
   };
 
   const printfulOrder = {
-    external_id: fullSession.id,
+    external_id: crypto.createHash('sha256').update(fullSession.id).digest('hex').slice(0, 24),
     recipient,
     items,
   };
