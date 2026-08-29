@@ -73,7 +73,7 @@ async function fulfillOrder(session) {
   });
 
   const items = fullSession.line_items.data.map((li) => {
-    const syncVariantId = li.price.product.metadata.printful_sync_variant_id;
+      const syncVariantId = li.price.nickname ? li.price.nickname.split(':')[1] : null;
     if (!syncVariantId) {
       throw new Error(
         `Stripe product ${li.price.product.id} is missing metadata.printful_sync_variant_id`
